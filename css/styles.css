@@ -1,0 +1,42 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.contenedor-casillas{
+    display: flex;
+    flex-wrap: wrap;
+    width: 400px;
+    margin: 0 auto;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+}
+
+.casilla {
+    width: 150px;
+    height: 150px;
+
+}
+
+#pulsador1 {
+    background-color: #FF2C2C;
+}
+#pulsador2 {
+    background-color: #0BDA51;
+}
+#pulsador3 {
+    background-color: #FFDE21;
+}
+#pulsador4 {
+    background-color: #57B9FF;
+}
