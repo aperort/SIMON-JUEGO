@@ -1,6 +1,7 @@
 import { UI } from './UI.js';
 import { btn } from './UI.js';
 import { mensaje } from './UI.js';
+import { Simon } from './simon.js';
 
 UI.init(
     [
@@ -19,11 +20,10 @@ UI.init(
     ]
 );
 
+
+const simon = new Simon();
 btn.addEventListener("click", () => {
-    UI.setList([1,1,1,3,2,1,0,0]);
-    UI.nextElement2();
-    mensaje.innerHTML = "Has comenzado a jugar";
-    console.log(UI.isBusy());
+    simon.init();
 });
 
 

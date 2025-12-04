@@ -5,11 +5,18 @@ export const UI = {
 
     init(configButtons) {
         UI.listButtons = configButtons;
+        UI.listButtons.forEach((element) => {
+            document.getElementById(element.id).addEventListener("click", () => {
+                console.log("Tecla pulsada del pulsador: ", element.id);
+                console.log(element);
+            });
+        });
     },
 
     setList: (list) => {
         UI.list = list;
     },
+
 
     isBusy: ()=> {
         return UI.busy;
@@ -26,11 +33,8 @@ export const UI = {
                 await UI.cOriginal(UI.listButtons[element], colorPulsador);
                 console.log("Se  ha ejecutado el número", element);
             };
+            UI.busy = false;
             mensaje.innerHTML  = "Tu turno";
-
-            for (const element of UI.list) {
-                clickCasilla(UI.listButtons[element], UI.listButtons.indexOf(UI.listButtons[element].id), element);
-            }
 
         }else {
             mensaje.innerHTML = "No hay lista disponible";
@@ -61,14 +65,6 @@ export const UI = {
         return ponerColor;
     },
 
-    clickCasilla (element, listaBotones, nLista) {
-        const casilla = document.getElementById(element.id);
-        casilla.addEventListener("click", () => {
-            if (nElement != nLista){
-                mensaje.innerHTML = "Has perdido";
-            }
-        });
-    }
 
 }
 
