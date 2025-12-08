@@ -1,19 +1,18 @@
 import { UI } from './UI.js';
-import { btn } from './UI.js';
-import { mensaje } from './UI.js';
-
 class Simon {
 
-    constructor(tipoEstado) {
-        this.tipoEstado = tipoEstado;
+    constructor() {
+        this.juegoActivo = false;
+        this.indiceJugador = 0;
     }
 
     init() {
         UI.setList([]);
-        btn.innerHTML = "Reiniciar ronda";
-        this.tipoEstado = true;
-        this.rondaNueva();
-        mensaje.innerHTML = "Has comenzado a jugar";   
+        this.indiceJugador = 0;
+        this.juegoActivo = true;
+        UI.ponerMensajeBoton("Reiniciar ronda");
+        UI.ponerMensaje("Has comenzado a jugar");
+        this.rondaNueva();  
         UI.nextElement2();     
     }
 
@@ -21,19 +20,35 @@ class Simon {
     rondaNueva() {
         const numeroAleatorio = Math.floor(Math.random() * 4);
 
-        if(this.tipoEstado === true){
-            if (UI.list.length > 0) UI.setList([...UI.list, numeroAleatorio]);
-            else UI.setList([numeroAleatorio]);
-        }else{
-            mensaje.innerHTML = "Has perdido";
-            UI.setList([]);
-        }
+        UI.setList([...UI.list, numeroAleatorio]);
+        
     }
 
-    turnoJugador() {
-        for (const element of UI.list) {
-            
+    comprobarClicks(teclaPulsada) {
+        if (this.juegoActivo === false) return;
+
+        const loQueToca = UI.list[this.indiceJugador];
+
+        if (teclaPulsada === loQueToca) {
+            this.indiceJugador++;
+
+            if (this.indiceJugador === UI.list.length){
+                UI.busy = true;
+                this.indiceJugador = 0;
+
+                setTimeout(() => {
+                    this.rondaNueva();
+                    UI.nextElement2();
+                },250);
+            }
+        }else {
+            this.juegoActivo = false;
+            UI.ponerMensaje("Has perdido. Pulsa el botón para iniciar una nueva partida");
+            UI.setList([]); 
+            this.indiceJugador = 0;
+            UI.ponerMensajeBoton("Jugar de nuevo");
         }
+
     }
 
 }

@@ -1,14 +1,20 @@
+import anime from 'https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.es.js';
+
+
 export const UI = {
     listButtons : [],
     list: [],
     busy: false,
 
-    init(configButtons) {
+    init(configButtons, comprobarClicks) {
         UI.listButtons = configButtons;
         UI.listButtons.forEach((element) => {
             document.getElementById(element.id).addEventListener("click", () => {
                 console.log("Tecla pulsada del pulsador: ", element.id);
-                console.log(element);
+
+                if (UI.busy === false)  comprobarClicks(element.tecla);
+                else mensaje.innerHTML = "No es tu turno todavía";
+                
             });
         });
     },
@@ -42,29 +48,48 @@ export const UI = {
         }
     },
 
-        cTrasparente(element) {
-        let quitarColor = new Promise((resolve) => {
-            setTimeout(() => {
-                document.getElementById(element.id).style.backgroundColor = 'transparent';
+    cTrasparente(element) {
+    let quitarColor = new Promise((resolve) => {
+        anime({
+            targets: document.getElementById(element.id),
+            scale: 1.25,
+            rotate: '0.25turn',
+            duration: 250,
+            easing: 'easeInOutQuad',
+            complete: () => {
                 resolve(true);
-            },500);
+            }
         });
+    });
 
-        return quitarColor;
-        
+    return quitarColor;
+    
     },
 
     cOriginal(element, color) {
         let ponerColor = new Promise((resolve) => {
-            setTimeout(() => {
-            document.getElementById(element.id).style.backgroundColor = color;
-            resolve(true);
-        },500);
+            anime({
+                targets: document.getElementById(element.id),
+                scale: 1,
+                rotate: '0turn',
+                duration: 250,
+                easing: 'easeInOutQuad',
+                complete: () => {
+                    resolve(true);
+                }
+            });
         });
 
         return ponerColor;
     },
 
+    ponerMensaje(esteMensaje) {
+        mensaje.innerHTML = esteMensaje;
+    },
+
+    ponerMensajeBoton(mensaje) {
+        btn.innerHTML = mensaje;
+    }
 
 }
 
