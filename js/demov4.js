@@ -98,15 +98,12 @@ UI.init(
 const simon = new Simon();
 btn.addEventListener("click", () => {
     if (UI.busy === false){
-        // Iniciamos el juego
         simon.init();
         
-        // Iniciamos la escucha (AQUÍ ESTÁ LA CLAVE)
         try {
             recognition.start();
             console.log("Escucha activada");
         } catch (e) {
-            // Si ya estaba escuchando, start() puede dar error, lo ignoramos
             console.log("El reconocimiento ya estaba activo");
         }
     } else {
