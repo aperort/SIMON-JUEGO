@@ -3,7 +3,7 @@ import { btn } from './UI.js';
 import { Simon } from './Simon.js';
 
 
-// --- INICIO CÓDIGO DE VOZ (Añadir en demov4.js) ---
+// --- INICIO CÓDIGO DE VOZ ---
 
 // 1. Configuración de la API (Tu código original + ajustes)
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
